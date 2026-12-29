@@ -1,0 +1,31 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  aka:
+    uses: ./.github/workflows/build-aka.yml
+  pc:
+    uses: ./.github/workflows/build-pc.yml
+  release:
+    needs: [aka, pc]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Assembler les paquets
+        run: |
+          mkdir out sd && cp -r sdcard_files/Lyra sd/
+          cp art/lyra-aka/lyra_aka.bin sd/Lyra/firmware.bin
+          (cd sd && zip -r ../out/lyra-aka.zip Lyra)
+          chmod +x art/lyra-linux-x64/lyra_pc
+          zip -j out/lyra-linux-x64.zip art/lyra-linux-x64/lyra_pc LICENSE LICENCES.md
+          zip -j out/lyra-windows-x64.zip art/lyra-windows-x64/lyra_pc.exe LICENSE LICENCES.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: true      # brouillon : à publier à la main, avec l'accord de seldon39
+          files: out/*.zip

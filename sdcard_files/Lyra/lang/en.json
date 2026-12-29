@@ -1,0 +1,11 @@
+{
+ "CTRL_MOVE": "D-pad/stick: cursor",
+ "CTRL_A": "A: select",
+ "CTRL_B": "B: back, end turn, fast forward",
+ "CTRL_PAUSE": "MENU: pause",
+ "MENU_LEGEND": "A: Confirm   C: Cancel",
+ "MENU_VOLUME": "Volume",
+ "MENU_VOL_MUSIC": "Music",
+ "MENU_VOL_SFX": "SFX",
+ "MENU_GAME_SELECT": "Game options"
+}

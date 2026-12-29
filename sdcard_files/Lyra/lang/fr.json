@@ -1,0 +1,11 @@
+{
+ "CTRL_MOVE": "Croix/joystick : curseur",
+ "CTRL_A": "A : choisir",
+ "CTRL_B": "B : annuler, finir le tour, accelerer",
+ "CTRL_PAUSE": "MENU : pause",
+ "MENU_LEGEND": "A: Valider   C: Annuler",
+ "MENU_VOLUME": "Volume",
+ "MENU_VOL_MUSIC": "Musique",
+ "MENU_VOL_SFX": "Sons",
+ "MENU_GAME_SELECT": "Options du jeu"
+}
